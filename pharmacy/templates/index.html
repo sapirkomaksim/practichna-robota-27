@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Облік медикаментів</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Система обліку медикаментів</h1>
+    
+    <table>
+        <tr>
+            <th>Назва</th>
+            <th>Партія</th>
+            <th>Термін придатності</th>
+            <th>Кількість</th>
+        </tr>
+        {% for med in medicines %}
+        <tr>
+            <td>{{ med.name }}</td>
+            <td>{{ med.batch }}</td>
+            <td>{{ med.expiry_date }}</td>
+            <td>{{ med.quantity }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
